@@ -2,15 +2,15 @@
 
 @section('title','Data Retur')
 
-@section('page-title','Data Retur')
+@section('page-title','Daftar Data Retur')
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
 
     <div>
 
-        <h3 class="fw-bold">
+        <h3 class="fw-bold mb-0">
             Data Retur
         </h3>
 
@@ -21,7 +21,7 @@
     </div>
 
     <button
-        class="btn btn-primary"
+        class="btn btn-theme-primary"
         data-bs-toggle="modal"
         data-bs-target="#modalTambahRetur">
 
@@ -41,12 +41,11 @@
 
             <div class="col-md-5">
 
-                <div class="input-group">
+                <div class="input-group search-group">
 
                     <span class="input-group-text">
-
-                        <i class="bi bi-search"></i>
-
+                        <i class="bi bi-search search-icon"></i>
+                        <span class="spinner-border spinner-border-sm search-spinner" role="status" aria-hidden="true"></span>
                     </span>
 
                     <input
@@ -54,6 +53,10 @@
                         type="text"
                         class="form-control"
                         placeholder="Cari nomor retur, sales atau toko">
+
+                    <button type="button" id="clearSearch" class="input-group-text btn-clear-search" title="Bersihkan pencarian">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
 
                 </div>
 
@@ -86,11 +89,9 @@
 
         <div class="modal-content rounded-4 border-0">
 
-            <div class="modal-header">
+            <div class="modal-header modal-header-theme">
 
                 <h5 class="modal-title">
-
-                    <i class="bi bi-plus-circle me-2"></i>
 
                     Tambah Data Retur
 
@@ -104,6 +105,7 @@
             </div>
 
             <form
+            id="formTambahRetur"
             action="{{ route('admin.retur.store') }}"
             method="POST"
             enctype="multipart/form-data">
@@ -173,8 +175,7 @@
                         <textarea
                             class="form-control"
                             rows="2"
-                            name="alamat_toko">
-                        </textarea>
+                            name="alamat_toko"></textarea>
 
                     </div>
 
@@ -193,7 +194,8 @@
                                 class="form-control"
                                 id="total_retur"
                                 placeholder="Rp 0"
-                                name="total_retur">
+                                name="total_retur"
+                                inputmode="numeric">
 
                         </div>
 
@@ -208,8 +210,11 @@
                             <input
                                 type="file"
                                 class="form-control"
+                                id="foto_nota"
                                 accept=".jpg,.jpeg,.png"
                                 name="foto_nota">
+
+                            <img id="previewFotoNota" class="img-preview mt-2" style="display:none;">
 
                         </div>
 
@@ -254,7 +259,7 @@
                 <div class="modal-footer">
 
                     <button
-                        class="btn btn-secondary"
+                        class="btn btn-theme-secondary"
                         data-bs-dismiss="modal"
                         type="button">
 
@@ -263,10 +268,8 @@
                     </button>
 
                     <button
-                        class="btn btn-primary"
+                        class="btn btn-theme-primary"
                         type="submit">
-
-                        <i class="bi bi-floppy"></i>
 
                         Simpan
 
@@ -292,11 +295,9 @@
 
         <div class="modal-content rounded-4 border-0">
 
-            <div class="modal-header">
+            <div class="modal-header modal-header-theme">
 
                 <h5 class="modal-title">
-
-                    <i class="bi bi-pencil-square me-2"></i>
 
                     Edit Data Retur
 
@@ -401,7 +402,8 @@
                                 type="text"
                                 class="form-control"
                                 id="edit_total_retur"
-                                name="total_retur">
+                                name="total_retur"
+                                inputmode="numeric">
 
                         </div>
 
@@ -422,6 +424,8 @@
                                 id="edit_foto_nota"
                                 name="foto_nota"
                                 accept=".jpg,.jpeg,.png">
+
+                            <img id="previewEditFotoNota" class="img-preview mt-2" style="display:none;">
 
                         </div>
 
@@ -469,7 +473,7 @@
 
                     <button
                         type="button"
-                        class="btn btn-secondary"
+                        class="btn btn-theme-secondary"
                         data-bs-dismiss="modal">
 
                         Batal
@@ -478,9 +482,7 @@
 
                     <button
                         type="submit"
-                        class="btn btn-warning">
-
-                        <i class="bi bi-check-circle"></i>
+                        class="btn btn-theme-warning">
 
                         Update
 
@@ -507,11 +509,11 @@
 
         <div class="modal-content rounded-4 border-0">
 
-            <div class="modal-header">
+            <div class="modal-header modal-header-theme">
 
                 <h5 class="modal-title">
 
-                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <i class="bi bi-check-circle-fill me-2" style="color:#3F8A4C;"></i>
 
                     Konfirmasi
 
@@ -534,7 +536,7 @@
 
                 <button
                     type="button"
-                    class="btn btn-secondary"
+                    class="btn btn-theme-secondary"
                     data-bs-dismiss="modal">
 
                     Batal
@@ -550,9 +552,9 @@
 
                     <button
                         type="submit"
-                        class="btn btn-success">
+                        class="btn btn-theme-success">
 
-                        Ya, Selesai
+                        Iya
 
                     </button>
 
@@ -566,29 +568,176 @@
 
 </div>
 
+<style>
+
+.btn-theme-primary{
+    background:#C9A6DC;
+    border:none;
+    color:#3D2F45;
+    font-weight:600;
+}
+.btn-theme-primary:hover{
+    background:#B58FCB;
+    color:#3D2F45;
+}
+
+.btn-theme-secondary{
+    background:#F3ECF7;
+    border:none;
+    color:#5A4E63;
+    font-weight:600;
+}
+.btn-theme-secondary:hover{
+    background:#E7DCEC;
+    color:#5A4E63;
+}
+
+.btn-theme-warning{
+    background:#F5D98B;
+    border:none;
+    color:#5A4419;
+    font-weight:600;
+}
+.btn-theme-warning:hover{
+    background:#EFC968;
+    color:#5A4419;
+}
+
+.btn-theme-success{
+    background:#A6D9B3;
+    border:none;
+    color:#1E4C29;
+    font-weight:600;
+}
+.btn-theme-success:hover{
+    background:#8FCC9F;
+    color:#1E4C29;
+}
+
+.modal-header-theme{
+    background:#F9F5FB;
+    border-bottom:1px solid #E7DCEC;
+}
+
+.search-group .input-group-text{
+    background:#fff;
+    position:relative;
+}
+
+.search-spinner{
+    display:none;
+    color:#B58FCB;
+}
+
+.search-group.is-loading .search-icon{
+    display:none;
+}
+
+.search-group.is-loading .search-spinner{
+    display:inline-block;
+}
+
+.btn-clear-search{
+    background:#fff;
+    cursor:pointer;
+    color:#9C8CA6;
+    border-left:none;
+}
+
+.btn-clear-search:hover{
+    color:#5A4E63;
+}
+
+.img-preview{
+    max-width:120px;
+    max-height:120px;
+    border-radius:10px;
+    border:1px solid #E7DCEC;
+    object-fit:cover;
+}
+
+</style>
+
 <script>
 
 let timer;
 
 const search = document.getElementById('search');
+const searchGroup = document.querySelector('.search-group');
+const clearSearchBtn = document.getElementById('clearSearch');
+
+function runSearch(value){
+
+    searchGroup.classList.add('is-loading');
+
+    fetch("{{ route('admin.retur.search') }}?search=" + encodeURIComponent(value))
+    .then(response => response.text())
+    .then(html => {
+
+        document.getElementById('returTable').innerHTML = html;
+
+    })
+    .finally(() => {
+
+        searchGroup.classList.remove('is-loading');
+
+    });
+
+}
 
 search.addEventListener('input', function(){
 
     clearTimeout(timer);
 
     timer = setTimeout(() => {
-
-        fetch("{{ route('admin.retur.search') }}?search=" + encodeURIComponent(this.value))
-        .then(response => response.text())
-        .then(html => {
-
-            document.getElementById('returTable').innerHTML = html;
-
-        });
-
+        runSearch(this.value);
     },300);
 
 });
+
+clearSearchBtn.addEventListener('click', function(){
+    search.value = '';
+    runSearch('');
+});
+
+function formatRupiahInput(el){
+    el.addEventListener('input', function(){
+        let raw = this.value.replace(/\D/g,'');
+        this.value = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+    });
+}
+
+formatRupiahInput(document.getElementById('total_retur'));
+formatRupiahInput(document.getElementById('edit_total_retur'));
+
+function stripFormattingBeforeSubmit(formId, inputId){
+    document.getElementById(formId).addEventListener('submit', function(){
+        let input = document.getElementById(inputId);
+        input.value = input.value.replace(/\D/g,'');
+    });
+}
+
+stripFormattingBeforeSubmit('formTambahRetur', 'total_retur');
+stripFormattingBeforeSubmit('formEditRetur', 'edit_total_retur');
+
+function previewImage(inputId, previewId){
+    document.getElementById(inputId).addEventListener('change', function(){
+        let preview = document.getElementById(previewId);
+        if(this.files && this.files[0]){
+            let reader = new FileReader();
+            reader.onload = e => {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(this.files[0]);
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+}
+
+previewImage('foto_nota', 'previewFotoNota');
+previewImage('edit_foto_nota', 'previewEditFotoNota');
 
 function editRetur(id)
 {
@@ -600,9 +749,14 @@ function editRetur(id)
         document.getElementById('edit_nama_sales').value = data.nama_sales;
         document.getElementById('edit_nama_toko').value = data.nama_toko;
         document.getElementById('edit_alamat_toko').value = data.alamat_toko;
-        document.getElementById('edit_total_retur').value = data.total_retur;
+
+        let totalInput = document.getElementById('edit_total_retur');
+        totalInput.value = data.total_retur ? new Intl.NumberFormat('id-ID').format(data.total_retur) : '';
+
         document.getElementById('edit_tanggal_retur').value = data.tanggal_retur;
         document.getElementById('edit_tanggal_terima').value = data.tanggal_terima;
+
+        document.getElementById('previewEditFotoNota').style.display = 'none';
 
         document.getElementById('formEditRetur').action =
             '/admin/retur/' + id;

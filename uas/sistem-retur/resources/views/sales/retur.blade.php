@@ -2,7 +2,7 @@
 
 @section('title','Data Retur')
 
-@section('page-title','Data Retur')
+@section('page-title','Daftar Data Retur')
 
 @section('content')
 
