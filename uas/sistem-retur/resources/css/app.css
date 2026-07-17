@@ -1,0 +1,42 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root{
+    --primary:#E8D9F0;
+    --primary-hover:#D8BFE6;
+    --background:#F9F5FB;
+    --sidebar:#D7C3E3;
+    --text:#5A4E63;
+    --border:#E7DCEC;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
+    font-family:'Segoe UI',sans-serif;
+}
+
+.btn-primary{
+
+    background:#E8D9F0 !important;
+    border:none !important;
+    color:#5A4E63 !important;
+
+}
+
+.btn-primary:hover{
+
+    background:#d8bfe6 !important;
+
+}
+
+.modal-header{
+
+    background:#F9F5FB;
+
+}
+
+.form-label{
+
+    font-weight:600;
+
+}
