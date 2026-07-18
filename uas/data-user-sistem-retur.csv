@@ -1,0 +1,3 @@
+_id,username,password,role,updated_at,created_at
+6a59c0703aa46f16a502ec22,admin,$2y$12$nm14sRoXptDy2j/6.CAb5eEAuk8vMggR.dqogAGNfRkZMCyonhfge,admin,2026-07-17T05:41:04.740Z,2026-07-17T05:41:04.740Z
+6a59c0713aa46f16a502ec23,sales,$2y$12$12p6vaxdnqBA8oF4Aw6DaOiFlta4ycSiFq4y/ejGWz2pml1ksOg6q,sales,2026-07-17T05:41:05.029Z,2026-07-17T05:41:05.029Z
