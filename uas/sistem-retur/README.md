@@ -1,58 +1,325 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Retur Berbasis Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Retur Berbasis Web merupakan aplikasi yang digunakan untuk mengelola proses retur barang. Aplikasi ini dibangun menggunakan Laravel sebagai framework backend dan MongoDB sebagai database.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# Teknologi yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Backend
+- PHP
+- Laravel 13
+- Composer
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Frontend
+- Vite
+- Bootstrap 5
+- Bootstrap Icons
+- Tailwind CSS 4
+- Node.js
 
-## Learning Laravel
+## Database
+- MongoDB
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Spesifikasi Software
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Proyek ini dikembangkan menggunakan spesifikasi berikut.
 
-## Agentic Development
+| Software | Versi |
+|----------|--------|
+| Sistem Operasi | Windows 10 64-bit |
+| PHP | 8.3.30 |
+| Laravel | 13 |
+| Composer | 2.9.7 |
+| Node.js | 22.15.1 |
+| npm | 10.9.2 |
+| MongoDB Community Server | 8.0.26 |
+| MongoDB Shell (mongosh) | 2.9.2 |
+| Visual Studio Code | 1.129.0 |
+| Git | 2.48.1 |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Versi lain yang kompatibel umumnya tetap dapat digunakan.
+
+---
+
+# Cara Menjalankan Proyek
+
+## 1. Clone Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/yolizaerwanda/projek1_tk.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Masuk ke folder proyek.
 
-## Contributing
+```bash
+cd projek1_tk\uas\sistem-retur
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 2. Install Dependency
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Install seluruh dependency backend dan frontend.
 
-## Security Vulnerabilities
+```bash
+composer install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+npm install
+```
 
-## License
+> **Catatan**
+>
+> Package Laravel MongoDB akan otomatis terpasang melalui `composer install` karena sudah tercantum pada file `composer.json`. Tidak perlu menjalankan `composer require` lagi.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 3. Konfigurasi Environment
+
+Salin file environment.
+
+Windows
+
+```bash
+copy .env.example .env
+```
+
+Linux / macOS
+
+```bash
+cp .env.example .env
+```
+
+---
+
+## 4. Konfigurasi Database MongoDB
+
+Sesuaikan konfigurasi database pada file `.env` mengikuti konfigurasi yang terdapat pada `config/database.php`.
+
+Contoh konfigurasi:
+
+```env
+DB_CONNECTION=mongodb
+DB_HOST=127.0.0.1
+DB_PORT=27017
+DB_DATABASE=sistem-retur
+DB_USERNAME=
+DB_PASSWORD=
+DB_AUTHENTICATION_DATABASE=admin
+```
+
+Apabila ingin menggunakan nama database yang berbeda, cukup ubah nilai pada:
+
+```env
+DB_DATABASE=nama_database
+```
+
+dan
+
+```database.php
+'database' => env('DB_DATABASE', 'nama_database'),
+```
+
+Pastikan MongoDB Server telah berjalan sebelum menjalankan aplikasi.
+
+---
+
+## 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+## 6. Membuat Symbolic Link Storage
+
+```bash
+php artisan storage:link
+```
+
+Perintah ini diperlukan agar file gambar yang diunggah dapat diakses melalui browser.
+
+---
+
+## 7. Menambahkan Data Awal (Seeder)
+
+Setelah konfigurasi database selesai, jalankan perintah berikut untuk mengisi data awal ke MongoDB.
+
+```bash
+php artisan db:seed
+```
+
+Perintah tersebut akan membuat data awal yang dibutuhkan oleh aplikasi, seperti akun pengguna.
+
+> **Catatan**
+>
+> Jika proses seeding mengalami error, pastikan:
+> - MongoDB Server sudah berjalan.
+> - Konfigurasi database pada file `.env` sudah sesuai.
+> - Nama database sudah benar.
+> - Package `mongodb/laravel` telah terpasang melalui Composer.
+
+---
+
+## 8. Menjalankan Aplikasi
+
+Jalankan server Laravel.
+
+```bash
+php artisan serve
+```
+
+Jalankan Vite.
+
+```bash
+npm run dev
+```
+
+Secara default aplikasi dapat diakses melalui:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+# Struktur Folder
+
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   └── Middleware/
+├── Models/
+bootstrap/
+config/
+database/
+public/
+resources/
+routes/
+storage/
+vendor/
+```
+
+---
+
+# Folder Penting
+
+| Folder | Fungsi |
+|---------|--------|
+| app/Http/Controllers | Logika aplikasi |
+| app/Models | Model MongoDB |
+| resources/views | Tampilan Blade |
+| routes | Routing aplikasi |
+| database | Migration, Factory, Seeder |
+| public | Asset publik |
+| storage | Penyimpanan file upload dan log |
+| config | Konfigurasi aplikasi |
+
+---
+
+# Perintah Laravel yang Sering Digunakan
+
+Membersihkan seluruh cache.
+
+```bash
+php artisan optimize:clear
+```
+
+Membersihkan cache konfigurasi.
+
+```bash
+php artisan config:clear
+```
+
+Membersihkan cache route.
+
+```bash
+php artisan route:clear
+```
+
+Membersihkan cache aplikasi.
+
+```bash
+php artisan cache:clear
+```
+
+Melihat daftar route.
+
+```bash
+php artisan route:list
+```
+
+---
+
+# Troubleshooting
+
+### Composer Error
+
+```bash
+composer install
+```
+
+atau
+
+```bash
+composer update
+```
+
+---
+
+### Dependency Frontend Belum Terpasang
+
+```bash
+npm install
+```
+
+---
+
+### Application Key Belum Dibuat
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### Gambar Tidak Tampil
+
+Pastikan telah menjalankan:
+
+```bash
+php artisan storage:link
+```
+
+---
+
+### MongoDB Tidak Terhubung
+
+Pastikan:
+
+- MongoDB Server sedang berjalan.
+- Konfigurasi `.env` sudah benar.
+- Nama database sesuai.
+- Port MongoDB sesuai (default 27017).
+
+---
+
+### CSS atau JavaScript Tidak Berjalan
+
+Jalankan:
+
+```bash
+npm run dev
+```
+
+---
+
+# Author
+
+Yoliza Erwanda
